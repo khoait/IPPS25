@@ -1,5 +1,5 @@
 import * as React from "react";
-import { TimePickerControl, TimePickerControlProps } from "./components/TimePickerConrol";
+import { TimePickerControl, TimePickerControlProps } from "./components/TimePickerControl";
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import { createRoot, Root } from "react-dom/client";
 
@@ -70,14 +70,14 @@ export class TimePickerStandard implements ComponentFramework.StandardControl<II
   public render(): void {
     // TODO: Implement the rendering logic here
     const props: TimePickerControlProps = {
-      inputValue: this.context.parameters.boundField.raw,
-      dateAnchor: this.context.parameters.dateAnchor.raw,
-      placeholder: this.context.parameters.placeholder.raw ?? undefined,
-      increment: this.context.parameters.increment.raw ?? undefined,
-      hourCycle12: this.context.parameters.hourCycle12.raw === "1",
-      freeform: this.context.parameters.freeform.raw === "1",
-      startHour: this.context.parameters.startHour.raw ?? undefined,
-      endHour: this.context.parameters.endHour.raw ?? undefined,
+      inputValue: this.context.parameters.boundField?.raw,
+      dateAnchor: this.context.parameters.dateAnchor?.raw,
+      placeholder: this.context.parameters.placeholder?.raw ?? undefined,
+      increment: this.context.parameters.increment?.raw ?? undefined,
+      hourCycle12: this.context.parameters.hourCycle12?.raw === "1",
+      freeform: this.context.parameters.freeform?.raw === "1",
+      startHour: this.context.parameters.startHour?.raw ?? undefined,
+      endHour: this.context.parameters.endHour?.raw ?? undefined,
       disabled: this.context.mode.isControlDisabled,
       fluentDesign: this.context.fluentDesignLanguage,
       onChange: (time) => {

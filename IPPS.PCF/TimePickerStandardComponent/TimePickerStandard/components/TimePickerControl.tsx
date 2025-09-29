@@ -10,7 +10,7 @@ const useStyles = makeStyles({
 });
 
 export interface TimePickerControlProps {
-  inputValue?: Date | null;
+  inputValue: Date | null;
   dateAnchor?: Date | null;
   disabled?: boolean;
   placeholder?: string;
@@ -44,7 +44,7 @@ export function TimePickerControl({
   };
 
   return (
-    <FluentProvider theme={fluentDesign?.tokenTheme}>
+    <FluentProvider className={root} theme={fluentDesign?.tokenTheme}>
       <TimePicker
         className={root}
         appearance="filled-darker"
